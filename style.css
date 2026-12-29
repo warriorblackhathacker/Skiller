@@ -1,0 +1,274 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #101827;
+    color: #f1f5f9;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+}
+
+.app {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px;
+}
+
+.app-header {
+    background: linear-gradient(135deg, #172b49, #263f68);
+    padding: 28px 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+}
+
+.app-header h1 {
+    font-size: 36px;
+    letter-spacing: 4px;
+    color: #60a5fa;
+}
+
+.app-header p {
+    color: #d1d5db;
+}
+
+.app-header small {
+    color: #93c5fd;
+}
+
+.header-date {
+    margin-top: 12px;
+    color: #cbd5e1;
+}
+
+.navigation {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 12px 0;
+    margin-bottom: 20px;
+}
+
+.navigation a {
+    color: #e2e8f0;
+    text-decoration: none;
+    background: #1e293b;
+    border: 1px solid #334155;
+    padding: 10px 15px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+
+.navigation a:hover {
+    background: #2563eb;
+}
+
+.section {
+    margin-bottom: 35px;
+    scroll-margin-top: 15px;
+}
+
+.section > h2 {
+    margin-bottom: 15px;
+    color: #60a5fa;
+    font-size: 23px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat-card, .panel {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 15px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.stat-card span {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    color: #60a5fa;
+    margin-top: 8px;
+    font-size: 25px;
+}
+
+.panel h3 {
+    margin-bottom: 14px;
+    color: #93c5fd;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    background: #0f172a;
+    border: 1px solid #475569;
+    border-radius: 9px;
+    color: white;
+    outline: none;
+}
+
+input:focus {
+    border-color: #3b82f6;
+}
+
+label {
+    display: block;
+    margin-top: 12px;
+    color: #cbd5e1;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 11px 16px;
+    margin: 6px 3px 6px 0;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.progress-track {
+    width: 100%;
+    height: 12px;
+    background: #0f172a;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #3b82f6;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.task-item, .skill-item, .goal-item, .achievement-item {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 13px;
+    margin-top: 10px;
+}
+
+.task-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-item.completed {
+    opacity: 0.65;
+    text-decoration: line-through;
+}
+
+.task-actions {
+    flex-shrink: 0;
+}
+
+.skill-item h3 {
+    margin-bottom: 5px;
+}
+
+.skill-progress {
+    margin: 10px 0;
+}
+
+.skill-buttons {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.skill-buttons button {
+    padding: 8px 12px;
+}
+
+.focus-panel {
+    text-align: center;
+}
+
+#timerDisplay {
+    font-size: 55px;
+    font-weight: bold;
+    color: #60a5fa;
+    margin: 15px;
+}
+
+.week-day {
+    margin: 12px 0;
+}
+
+.week-day .progress-track {
+    margin: 5px 0;
+}
+
+.analytics-row {
+    margin: 15px 0;
+}
+
+.history-entry {
+    padding: 12px;
+    border-bottom: 1px solid #334155;
+}
+
+.achievement-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.achievement-item.locked {
+    opacity: 0.4;
+}
+
+.achievement-icon {
+    font-size: 25px;
+}
+
+.empty-message {
+    color: #94a3b8;
+    padding: 12px 0;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    padding: 25px 5px;
+    border-top: 1px solid #334155;
+    font-size: 13px;
+}
+
+@media (min-width: 700px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}

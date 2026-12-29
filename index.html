@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101827">
+    <meta name="description" content="SKILLER - Build your future, one day at a time.">
+    <title>SKILLER</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <header class="app-header">
+        <div>
+            <h1>SKILLER</h1>
+            <p>Build your future, one day at a time.</p>
+            <small>Created by Ansh JAYASAWAL</small>
+        </div>
+        <div class="header-date" id="currentDate"></div>
+    </header>
+
+    <nav class="navigation">
+        <a href="#dashboard">Home</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#skills">Skills</a>
+        <a href="#focus">Focus</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#achievements">Awards</a>
+    </nav>
+
+    <main>
+        <section id="dashboard" class="section">
+            <h2>Dashboard</h2>
+            <div class="stats-grid">
+                <div class="stat-card"><span>Today's Tasks</span><h2 id="taskStat">0/0</h2></div>
+                <div class="stat-card"><span>Focus Minutes</span><h2 id="focusStat">0</h2></div>
+                <div class="stat-card"><span>Current Streak</span><h2 id="streakStat">0 days</h2></div>
+                <div class="stat-card"><span>Skills</span><h2 id="skillStat">0</h2></div>
+            </div>
+
+            <div class="panel">
+                <h3>Daily Performance</h3>
+                <p id="dailySummary">Start building your progress today.</p>
+                <div class="progress-track"><div id="dailyProgress" class="progress-fill"></div></div>
+                <p id="dailyProgressText">0% completed</p>
+            </div>
+
+            <div class="panel">
+                <h3>Daily Goals</h3>
+                <label>Task completion target</label>
+                <input type="number" id="taskGoalInput" min="1">
+                <label>Daily focus target (minutes)</label>
+                <input type="number" id="focusGoalInput" min="1">
+                <button id="saveDailyGoals">Save Daily Goals</button>
+                <p id="dailyGoalStatus"></p>
+            </div>
+
+            <div class="panel">
+                <h3>Weekly Performance</h3>
+                <div id="weeklyPerformance"></div>
+            </div>
+        </section>
+
+        <section id="tasks" class="section">
+            <h2>Daily Tasks</h2>
+            <div class="panel">
+                <input type="text" id="taskInput" placeholder="Enter a new task">
+                <button id="addTask">Add Task</button>
+                <div id="taskList"></div>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2>Skill Tracker</h2>
+            <div class="panel">
+                <input type="text" id="skillInput" placeholder="Enter skill name">
+                <button id="addSkill">Add Skill</button>
+                <div id="skillList"></div>
+            </div>
+            <div class="panel">
+                <h3>Individual Skill Goals</h3>
+                <div id="skillGoals"></div>
+            </div>
+        </section>
+
+        <section id="focus" class="section">
+            <h2>Focus Timer</h2>
+            <div class="panel focus-panel">
+                <div id="timerDisplay">25:00</div>
+                <p>Concentrate on one task at a time.</p>
+                <button id="startTimer">Start</button>
+                <button id="pauseTimer">Pause</button>
+                <button id="resetTimer">Reset</button>
+                <p id="timerStatus">Ready to focus.</p>
+            </div>
+        </section>
+
+        <section id="analytics" class="section">
+            <h2>Skill Analytics</h2>
+            <div class="panel"><div id="skillAnalytics"></div></div>
+            <h2>Skill Progress History</h2>
+            <div class="panel"><div id="skillHistory"></div></div>
+        </section>
+
+        <section id="achievements" class="section">
+            <h2>Achievements</h2>
+            <div class="panel"><div id="achievementList"></div></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>SKILLER © 2026</p>
+        <p>Designed and developed by Ansh JAYASAWAL</p>
+    </footer>
+
+</div>
+
+<script src="skill-analytics.js"></script>
+<script src="skill-history.js"></script>
+<script src="skill-goals.js"></script>
+<script src="script.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function() {
+        navigator.serviceWorker.register("./sw.js")
+            .catch(function(error) {
+                console.error("App installation setup failed:", error);
+            });
+    });
+}
+</script>
+
+</body>
+</html>
